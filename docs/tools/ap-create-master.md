@@ -99,8 +99,10 @@ flowchart TB
 | `OFFSET` | All | Offset setting |
 | `READOUTM` | All | Readout mode |
 | `EXPOSURE` | Dark, Flat | Exposure time |
-| `DATE-OBS` | Flat | Observation date |
+| `DATE` or `DATE-OBS` | Flat | Imaging night (see note below) |
 | `FILTER` | Flat | Filter name |
+
+The flat date is the imaging **night**, not the exact timestamp: `DATE-OBS` is shifted by the timezone offset and a further -12 hours, so one night yields one value. A `DATE` value from the file path (e.g. NINA `DATE_$DATEMINUS12$`) overrides `DATE-OBS`.
 
 NOTE: Missing keywords are ignored, but try to only have something like `READOUTM` missing..
 
