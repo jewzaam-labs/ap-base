@@ -34,6 +34,24 @@ ap-base/
 
 ## Getting Started
 
+### Installing the Tools
+
+Install each pipeline tool directly from GitHub:
+
+```bash
+pip install git+https://github.com/jewzaam/ap-move-raw-light-to-blink.git
+pip install git+https://github.com/jewzaam/ap-preserve-header.git
+pip install git+https://github.com/jewzaam/ap-cull-light.git
+pip install git+https://github.com/jewzaam/ap-create-master.git
+pip install git+https://github.com/jewzaam/ap-move-master-to-library.git
+pip install git+https://github.com/jewzaam/ap-move-light-to-data.git
+pip install git+https://github.com/jewzaam/ap-empty-directory.git
+pip install git+https://github.com/jewzaam/ap-copy-master-to-blink.git
+pip install git+https://github.com/jewzaam/ap-discover-targetname.git
+```
+
+`ap-common` is installed automatically as a dependency of each tool.
+
 ### Initial Setup
 
 ```bash
