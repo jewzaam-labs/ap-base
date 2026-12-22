@@ -35,7 +35,7 @@ deinit:
 install-dev:
 	$(PYTHON) -m pip install linkchecker pymarkdownlnt
 
-check: links markdown-lint submodule-links
+check: links markdown-lint submodule-links test-submodule-links
 
 links: install-dev
 	@echo "Checking markdown links..."
@@ -48,3 +48,8 @@ markdown-lint: install-dev
 submodule-links:
 	@echo "Checking for dead links to submodule files..."
 	$(PYTHON) scripts/check_submodule_links.py
+
+.PHONY: test-submodule-links
+test-submodule-links:
+	@echo "Testing submodule link checker..."
+	$(PYTHON) -m unittest discover -s tests
