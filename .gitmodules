@@ -1,30 +1,40 @@
 [submodule "ap-common"]
 	path = ap-common
 	url = https://github.com/jewzaam/ap-common.git
+	branch = main
 [submodule "ap-move-raw-light-to-blink"]
 	path = ap-move-raw-light-to-blink
 	url = https://github.com/jewzaam/ap-move-raw-light-to-blink.git
+	branch = main
 [submodule "ap-preserve-header"]
 	path = ap-preserve-header
 	url = https://github.com/jewzaam/ap-preserve-header.git
+	branch = main
 [submodule "ap-cull-light"]
 	path = ap-cull-light
 	url = https://github.com/jewzaam/ap-cull-light.git
+	branch = main
 [submodule "ap-create-master"]
 	path = ap-create-master
 	url = https://github.com/jewzaam/ap-create-master.git
+	branch = main
 [submodule "ap-move-master-to-library"]
 	path = ap-move-master-to-library
 	url = https://github.com/jewzaam/ap-move-master-to-library.git
+	branch = main
 [submodule "ap-move-light-to-data"]
 	path = ap-move-light-to-data
 	url = https://github.com/jewzaam/ap-move-light-to-data.git
+	branch = main
 [submodule "ap-empty-directory"]
 	path = ap-empty-directory
 	url = https://github.com/jewzaam/ap-empty-directory.git
+	branch = main
 [submodule "ap-copy-master-to-blink"]
 	path = ap-copy-master-to-blink
 	url = https://github.com/jewzaam/ap-copy-master-to-blink.git
+	branch = main
 [submodule "ap-discover-targetname"]
 	path = ap-discover-targetname
 	url = https://github.com/jewzaam/ap-discover-targetname.git
+	branch = main
