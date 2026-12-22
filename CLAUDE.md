@@ -58,6 +58,14 @@ To make changes to submodules:
 
 3. Each submodule is its own git repository and can be modified independently.
 
+## Documentation
+
+- [Documentation Index](docs/index.md) - overview of all documentation, including the [tool docs](docs/index.md#tools)
+- [Workflow](docs/workflow.md) - processing workflow
+- [Directory Structure](docs/directory-structure.md) - pipeline directory layout
+- [Diagram Legend](docs/legend.md) - notation used in the diagrams
+- [Presentation Outline](docs/presentation-outline.md) and [Presentation Diagrams](docs/presentation-diagrams.md) - slides material
+
 ## Project Standards
 
 AP-specific standards live in [docs/standards/](docs/standards/index.md):
@@ -66,15 +74,6 @@ AP-specific standards live in [docs/standards/](docs/standards/index.md):
 
 For general software-engineering standards (Python style, naming, project structure, Makefile, GitHub workflows, testing, CLI, versioning, etc.), see [jewzaam/standards](https://github.com/jewzaam/standards).
 
-## Working with Submodules
+## Updating Submodules
 
-```bash
-# After cloning ap-base, initialize submodules
-git submodule update --init --recursive
-
-# Update all submodules to latest commits on their default branch
-git submodule update --remote
-
-# Pull latest for each submodule
-git submodule foreach git pull origin main
-```
+`make init` checks out each submodule at the commit pinned by ap-base. `make deinit init` resets to a clean state. `make update` moves every submodule to the tip of `main` and changes the pinned commits.
