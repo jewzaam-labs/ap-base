@@ -1,11 +1,10 @@
 # ap-base Makefile
 # Submodule management and documentation checks
 
-.PHONY: init deinit install-dev links markdown-lint submodule-links check help
+.PHONY: init update deinit install-dev links markdown-lint submodule-links check help
 .DEFAULT_GOAL := check
 
 PYTHON := python
-SUBMODULES := $(shell git submodule status | awk '{print $$2}' | xargs)
 
 help:
 	@echo "ap-base submodule management"
@@ -21,7 +20,9 @@ help:
 
 init:
 	git submodule update --init --recursive
-	git submodule update --remote
+
+update:
+	git submodule update --init --remote
 	git submodule foreach 'git checkout main'
 
 deinit:

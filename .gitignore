@@ -3,6 +3,14 @@
 
 # Python
 *.egg-info/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
 
 # Obsidian
 .obsidian/

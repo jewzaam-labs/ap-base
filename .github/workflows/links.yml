@@ -7,6 +7,13 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   links:
     runs-on: ubuntu-latest
@@ -15,3 +22,6 @@ jobs:
 
       - name: Check links
         run: make links
+
+      - name: Check submodule links
+        run: make submodule-links
