@@ -18,7 +18,7 @@ def get_submodule_paths(repo_root: Path) -> set[str]:
         return set()
 
     config = configparser.ConfigParser()
-    config.read(gitmodules_path)
+    config.read(gitmodules_path, encoding="utf-8")
 
     paths = set()
     for section in config.sections():
@@ -99,15 +99,11 @@ def check_file(
     """Check a markdown file for links to submodules.
 
     Returns list of (file, line_num, link, submodule) tuples for violations.
+    Raises OSError or UnicodeDecodeError if the file cannot be read.
     """
     violations = []
 
-    try:
-        content = md_file.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as e:
-        print(f"Warning: Could not read {md_file}: {e}", file=sys.stderr)
-        return violations
-
+    content = md_file.read_text(encoding="utf-8")
     links = find_markdown_links(content)
 
     for link_target, line_num in links:
@@ -122,13 +118,14 @@ def check_file(
 
 def main() -> int:
     """Main entry point."""
-    repo_root = Path.cwd()
+    # Anchor on the script location so the result does not depend on the cwd.
+    repo_root = Path(__file__).resolve().parent.parent
 
     # Get submodule paths
     submodule_paths = get_submodule_paths(repo_root)
     if not submodule_paths:
-        print("No submodules found in .gitmodules")
-        return 0
+        print("ERROR: No submodules found in .gitmodules", file=sys.stderr)
+        return 1
 
     # Find markdown files to check in docs/
     dirs_to_check = ["docs"]
@@ -140,13 +137,17 @@ def main() -> int:
             md_files.extend(dir_path.rglob("*.md"))
 
     if not md_files:
-        print("No markdown files found to check")
-        return 0
+        print("ERROR: No markdown files found to check", file=sys.stderr)
+        return 1
 
     # Check each file
     all_violations: list[tuple[Path, int, str, str]] = []
     for md_file in sorted(md_files):
-        violations = check_file(md_file, submodule_paths, repo_root)
+        try:
+            violations = check_file(md_file, submodule_paths, repo_root)
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"ERROR: Could not read {md_file}: {e}", file=sys.stderr)
+            return 1
         all_violations.extend(violations)
 
     # Report results
