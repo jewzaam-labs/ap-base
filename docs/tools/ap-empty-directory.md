@@ -18,6 +18,8 @@ This tool is used to clean up intermediate calibration files that are not moved 
 - **Calibration output directory**: After moving masters to library with ap-move-master-to-library
 - **Raw calibration frames**: After integrating into masters (only after BOTH integration AND library move)
 
+> **WARNING**: Deletion is permanent. Only clear raw calibration frames after BOTH integrating them into masters AND moving the masters to the calibration library. If you skip either step you must restore or recreate the frames. Preview with `--dryrun` first.
+
 ## Installation
 
 ```bash
